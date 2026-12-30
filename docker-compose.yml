@@ -1,0 +1,60 @@
+name: shopsphere
+
+services:
+  api:
+    build: ./backend
+    environment:
+      PORT: "8080"
+      APP_VERSION: "0.1.0"
+      # "postgres" is the service name: containers find each other by it.
+      DATABASE_URL: postgres://shopsphere:${POSTGRES_PASSWORD:-shopsphere_dev}@postgres:5432/shopsphere?sslmode=disable
+      DB_MAX_CONNS: "10"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      # Only this machine can reach it. Change the host port with API_PORT.
+      - "127.0.0.1:${API_PORT:-18080}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: shopsphere
+      # Local development only. Production gets a real secret (Phase 12).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shopsphere_dev}
+      POSTGRES_DB: shopsphere
+    ports:
+      # 5432 is often taken, so the host port is 15432.
+      - "127.0.0.1:${DB_PORT:-15432}:5432"
+    volumes:
+      # Postgres 18 images expect the volume here, not at .../data.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "shopsphere", "-d", "shopsphere"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # A one-off tool, not a server. "docker compose up" skips it.
+  migrate:
+    image: migrate/migrate:v4.19.0
+    profiles: ["tools"]
+    volumes:
+      - ./backend/migrations:/migrations:ro
+    entrypoint:
+      - migrate
+      - -path=/migrations
+      - -database=postgres://shopsphere:${POSTGRES_PASSWORD:-shopsphere_dev}@postgres:5432/shopsphere?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
