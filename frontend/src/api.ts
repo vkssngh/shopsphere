@@ -30,6 +30,8 @@ interface Options {
   body?: object
   /** Send the access token, and refresh it once if it has expired. */
   auth?: boolean
+  /** Cancels the request when its result is no longer wanted. */
+  signal?: AbortSignal
 }
 
 // Kept only in memory, never in localStorage, so it is gone after a reload.
@@ -41,7 +43,7 @@ export function onSessionLost(handler: () => void) {
   sessionLost = handler
 }
 
-function send(path: string, { method = 'GET', body, auth }: Options) {
+function send(path: string, { method = 'GET', body, auth, signal }: Options) {
   const headers: Record<string, string> = {}
   if (method === 'POST') {
     headers['Content-Type'] = 'application/json'
@@ -53,6 +55,7 @@ function send(path: string, { method = 'GET', body, auth }: Options) {
   return fetch(`/api/v1${path}`, {
     method,
     headers,
+    signal,
     body: method === 'POST' ? JSON.stringify(body ?? {}) : undefined,
   })
 }

@@ -1,6 +1,14 @@
 :root { font-family: system-ui, sans-serif; color-scheme: light dark; }
-main { max-width: 24rem; margin: 3rem auto; padding: 0 1rem; }
-form { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem; }
+main { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+header { display: flex; justify-content: space-between; padding: 1rem; border-bottom: 1px solid #8884; }
+form { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem; max-width: 24rem; }
+form.filters { flex-direction: row; flex-wrap: wrap; align-items: end; max-width: none; }
+label.check { flex-direction: row; align-items: center; }
+select { font: inherit; padding: 0.5rem; }
+.grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.75rem; }
+.grid li { display: flex; flex-direction: column; gap: 0.25rem; border: 1px solid #8884; border-radius: 0.5rem; padding: 0.75rem; }
+.out { color: #c62828; }
+img { max-width: 100%; }
 label { display: flex; flex-direction: column; gap: 0.25rem; }
 input, button { font: inherit; padding: 0.5rem; }
 [role='alert'] { color: #c62828; }

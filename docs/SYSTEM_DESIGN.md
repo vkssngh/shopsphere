@@ -454,6 +454,32 @@ Stock change ek transaction hai: inventory row lock (`FOR UPDATE`) → key pehle
 
 Migration `000009` `stock_movements` mein `request_id` (UNIQUE) aur `actor_id` jodti hai. `down` karne se ye data mit jaata hai.
 
+### Catalog pages (Phase 4 step 5)
+`/products` aur `/products/:slug`, bina login.
+
+- **Server data TanStack Query mein:** 30 s tak cache taaza, purani request cancel, `4xx` pe retry nahi.
+- **Filters URL mein** (`?q=&category=&sort=&min=&max=&in_stock=`): link share ho sakta hai, reload aur Back kaam karte hain. URL mein price rupaye mein, API ko paise mein (text se convert, float se nahi).
+- **Search submit pe**, har keystroke pe nahi (typo search abhi ~1.5 s).
+- "Load more" keyset cursor se. Cart button abhi nahi (cart Phase 5).
+
+### Smoke test (Phase 4 step 6)
+`docker run --rm -i --network host grafana/k6:2.4.0 run - < loadtest/smoke.js`
+
+5 virtual users, 1 minute, 1–2 s think time: categories → list → next page → category + price sort → search → detail.
+
+| Request | p95 | Limit |
+|---------|-----|-------|
+| list / next page / filtered | 6 / 3 / 6 ms | 200 ms |
+| detail | 3 ms | 200 ms |
+| categories | 12 ms | 200 ms |
+| search (poore shabd) | 65 ms | 500 ms |
+
+246 requests, 0 failed. **Environment:** 2027-01-01, API aur k6 ek hi machine pe (8 core, 31 GB, shared, load average 3–8), 100k seed products, commit `080b536` + uncommitted step 5–6.
+
+**Isse kya saabit nahi hota:** capacity. Load bahut chhota hai (~4 requests/s), network nahi hai, data warm hai, aur typo search shaamil nahi. Ladder test Phase 11 mein.
+
+Usi din typo search (`lapto`) `curl` se 0.17–0.2 s aaya, jabki pehle ~1.5 s naapa tha. Farak ki wajah abhi jaanchi nahi gayi (machine load ya cache ho sakta hai), isliye ek number pe bharosa na karein.
+
 ### Catalog caching
 Catalog read-heavy hai (ek purchase ke pehle bahut saare views). Product detail aur category list Redis mein cache-aside se (details section 12). Product page pe stock sirf indicative hai ("In stock"). **Final faisla hamesha checkout pe Postgres karta hai.**
 
