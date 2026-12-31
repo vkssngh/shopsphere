@@ -1,0 +1,114 @@
+backend/internal/inventory/postgres_test.go
+  s_97bcde28066f34::t_dd98a1344de9b5 1-126
+backend/internal/catalog/detail_test.go
+  s_97bcde28066f34::t_d22b0f00d90211 1-43
+backend/internal/catalog/detail_postgres_test.go
+  s_97bcde28066f34::t_d22b0f00d90211 1-85
+backend/migrations/000008_product_search.down.sql
+  s_97bcde28066f34::t_abac4c67b509ee 1-5,8-14
+  s_97bcde28066f34::t_191843905f3afa 6-7
+backend/internal/catalog/catalog.go
+  s_97bcde28066f34::t_abac4c67b509ee 1,9,12,16-18,21-28,32,36,46,51-53,56,58-63,66-75,78,92-94,107-122,128-131,134,148,152,159,162-172,175-182,188,191-194,197-203,206
+  s_97bcde28066f34::t_185d10e69f3e82 2-8,10-11,13-15,19-20,29-31,33-35,37-45,47-50,54-55,57,64-65,76-77,79-83,85,90-91,95-106,123,132-133,135-140,144-147,149-151,153-158,160-161,173-174,183-187,189-190,195-196,204-205,207
+  s_97bcde28066f34::t_d22b0f00d90211 84,86-89,124-127,141-143
+backend/internal/catalog/postgres.go
+  s_97bcde28066f34::t_bf4df7a3c6d308 108-112,121-122,124-126,128-136,138
+  s_97bcde28066f34::t_14ca6505835ca5 73,75-91,94
+  s_97bcde28066f34::t_abac4c67b509ee 42,45-46,52-72,74,92-93,95-106,114-117,119
+  s_97bcde28066f34::t_185d10e69f3e82 1-41,43-44,47-51,107,113,118,120,123,127,137,139-150
+PROJECT_LEARNING.md
+  s_97bcde28066f34::t_f1f52e620b59a8 11
+  s_97bcde28066f34::t_a7e87db572e0d5 12,163
+  s_97bcde28066f34::t_e428dc8f0a85c3 6-9,13-14
+  s_97bcde28066f34::t_1adf270b04dc34 10
+backend/internal/httpapi/products.go
+  s_97bcde28066f34::t_abac4c67b509ee 39-49,51,53-64,69
+  s_97bcde28066f34::t_185d10e69f3e82 1-9,12-16,19-38,50,52,65-68,70-85,167,169
+  s_97bcde28066f34::t_d22b0f00d90211 10-11,17-18,86-166,168
+backend/internal/catalog/detail_postgres.go
+  s_97bcde28066f34::t_d22b0f00d90211 1-76
+backend/internal/catalog/admin.go
+  s_97bcde28066f34::t_dd98a1344de9b5 1-210
+backend/cmd/api/main.go
+  s_97bcde28066f34::t_185d10e69f3e82 16,55-61,64-65
+  s_97bcde28066f34::t_dd98a1344de9b5 20,62-63
+backend/internal/httpapi/admin_catalog.go
+  s_97bcde28066f34::t_dd98a1344de9b5 1-195
+backend/db/seed/unseed.sql
+  s_97bcde28066f34::t_ab0fbeed4dcef7 1-11
+backend/migrations/000009_stock_request_id.up.sql
+  s_97bcde28066f34::t_dd98a1344de9b5 1-12
+backend/internal/inventory/inventory_test.go
+  s_97bcde28066f34::t_dd98a1344de9b5 1-31
+backend/db/seed/seed.sql
+  s_97bcde28066f34::t_ab0fbeed4dcef7 1-45
+backend/internal/catalog/catalog_test.go
+  s_97bcde28066f34::t_185d10e69f3e82 1-6,8-12,24-25,31,44-54
+  s_97bcde28066f34::t_abac4c67b509ee 7,13-23,26-30,32-43
+docs/SYSTEM_DESIGN.md
+  s_97bcde28066f34::t_e428dc8f0a85c3 388-403,423
+  s_97bcde28066f34::t_a7e87db572e0d5 437-456
+  s_97bcde28066f34::t_f1f52e620b59a8 424-436
+  s_97bcde28066f34::t_1adf270b04dc34 404-422
+backend/internal/catalog/postgres_test.go
+  s_97bcde28066f34::t_185d10e69f3e82 1-96
+  s_97bcde28066f34::t_abac4c67b509ee 97-207
+backend/db/check.sh
+  s_97bcde28066f34::t_dd98a1344de9b5 33
+backend/internal/catalog/admin_postgres.go
+  s_97bcde28066f34::t_dd98a1344de9b5 1-135
+backend/migrations/000007_product_list_indexes.down.sql
+  s_97bcde28066f34::t_ab0fbeed4dcef7 1-7
+backend/internal/httpapi/admin_catalog_test.go
+  s_97bcde28066f34::t_dd98a1344de9b5 1-94
+backend/internal/httpapi/router_test.go
+  s_97bcde28066f34::t_185d10e69f3e82 18-20,50-52
+backend/internal/httpapi/session_test.go
+  s_97bcde28066f34::t_185d10e69f3e82 16-24,27
+  s_97bcde28066f34::t_6d6cd2e894a2dd 28
+backend/internal/catalog/admin_test.go
+  s_97bcde28066f34::t_dd98a1344de9b5 1-101
+backend/internal/httpapi/auth.go
+  s_97bcde28066f34::t_dd98a1344de9b5 93-97,103
+backend/migrations/000009_stock_request_id.down.sql
+  s_97bcde28066f34::t_dd98a1344de9b5 1-8
+backend/internal/httpapi/router.go
+  s_97bcde28066f34::t_185d10e69f3e82 46-53,56-58,60-61,67,74
+  s_97bcde28066f34::t_d22b0f00d90211 75-76
+  s_97bcde28066f34::t_dd98a1344de9b5 35-41,54-55,62,88-93
+backend/internal/catalog/detail.go
+  s_97bcde28066f34::t_d22b0f00d90211 1-92
+backend/internal/httpapi/products_test.go
+  s_97bcde28066f34::t_185d10e69f3e82 1-37,43-47,49-61
+  s_97bcde28066f34::t_d22b0f00d90211 62-96
+  s_97bcde28066f34::t_abac4c67b509ee 38-42,48
+backend/migrations/000008_product_search.up.sql
+  s_97bcde28066f34::t_abac4c67b509ee 1-56
+docs/ARCHITECTURE_DECISIONS.md
+  s_97bcde28066f34::t_1adf270b04dc34 77-80
+  s_97bcde28066f34::t_a7e87db572e0d5 48,81-85
+  s_97bcde28066f34::t_4b53d306bbb1f9 47
+  s_97bcde28066f34::t_cce3e7823aa50c 86
+backend/migrations/000007_product_list_indexes.up.sql
+  s_97bcde28066f34::t_ab0fbeed4dcef7 1-9
+backend/internal/inventory/inventory.go
+  s_97bcde28066f34::t_dd98a1344de9b5 1-70
+backend/internal/inventory/postgres.go
+  s_97bcde28066f34::t_dd98a1344de9b5 1-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "080b536e1412f0bfa8ec253c5dad1ad36fb1db48",
+  "prompts": {},
+  "sessions": {
+    "s_97bcde28066f34": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3621d2d-8982-4bbc-a002-08cc5cac4f5a",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Vikash singh <vkssngh607@gmail.com>"
+    }
+  }
+}
