@@ -233,6 +233,64 @@ HTTP stateless hai. Har request pe pata hona chahiye ki user kaun hai aur kya ka
 | Lifetime | Idle 7 din, absolute 30 din (configurable) |
 | Authorization | Roles `customer`, `admin` + ownership check |
 
+### Register (Phase 3 step 1)
+
+`POST /api/v1/auth/register` body `{email, password}`.
+
+| Jawab | Kab |
+|---|---|
+| `201` `{id, email, role}` | Account bana; usi transaction mein khali cart |
+| `400` / `415` | Galat JSON, extra field, 4 KiB se badi body / content type |
+| `422` | Galat email, ya password 8 se 128 characters ke bahar |
+| `409` | Email pehle se hai (case-insensitive) |
+
+Ek saath maximum 4 Argon2id hashes (semaphore). Trade-off: `409` se pata chal jaata hai ki email registered hai; email verification ke bina ise chhupana mushkil hai, isliye register pe rate limit (Phase 8) zaroori.
+
+### Login (Phase 3 step 2)
+
+`POST /api/v1/auth/login` body `{email, password}` → `200` `{access_token, token_type: "Bearer", expires_in: 900, user}`, `Cache-Control: no-store`.
+
+- Galat password, unknown email aur disabled account: teeno ka same `401`. Unknown email pe bhi dummy hash verify hota hai (timing).
+- Har login ek `token_families` row (30 din absolute). Uski ID JWT ka `sid`.
+- JWT HS256; verify mein algorithm, `iss`, `aud`, `exp` fixed. Secret `JWT_SECRET` (minimum 32 bytes); compose ka default sirf local ke liye.
+- Refresh cookie step 3 mein. Login rate limit Phase 8 tak **nahi** hai.
+
+### Implementation status (Phase 3 step 3)
+
+| Endpoint | Jawab |
+|---|---|
+| `POST /auth/login` | `200` + access token + refresh cookie |
+| `POST /auth/refresh` | `200` nayi jodi; `409` 10s grace; `401` login again |
+| `POST /auth/logout` | `204`, is device ki family revoke + cookie clear |
+
+- Teeno pe `Origin` (`ALLOWED_ORIGINS`), header `X-CSRF-Protection`, aur `Content-Type: application/json` zaroori.
+- Lifetimes `SESSION_IDLE` (168h) aur `SESSION_MAX` (720h).
+- `401` pe cookie clear nahi karte (purani request nayi cookie mita sakti thi).
+- A1–A8 tests: `backend/internal/auth/postgres_session_test.go` (A6 `httpapi/session_test.go`).
+
+### Protected endpoints (Phase 3 step 4)
+
+`Authorization: Bearer <access token>` chahiye; warna `401`.
+
+| Endpoint | Jawab |
+|---|---|
+| `GET /api/v1/me` | Database se current account; disabled/deleted → `401` |
+| `POST /api/v1/auth/password` `{current_password, new_password}` | `204`, saare sessions revoke; galat current → `422` |
+| `POST /api/v1/auth/logout-all` | `204` |
+| `GET /api/v1/admin/ping` | Sirf role `admin`, warna `403` (role check ka demo) |
+
+- Role token se padha jaata hai, to badlaav naye token pe lagta hai (max 15 min). Sensitive admin actions database se dobara check karenge (Phase 9).
+- Admin banane ka API nahi hai; local pe SQL se.
+
+### Frontend (Phase 3 step 5)
+
+`frontend/`: React + TypeScript + Vite, port `15173`; `/api` Vite proxy se Go API pe (same origin).
+
+- Access token sirf memory mein; reload pe `/auth/refresh` se naya.
+- Single-flight refresh + Web Locks; `409` pe 500 ms, phir 10 s baad aakhri try.
+- Protected routes sirf UX ke liye hain; asli suraksha API pe hai.
+- Tests: `npm test` (refresh logic). Poora browser flow ek baar headless Chrome mein manually chalaya; wo test repo/CI mein abhi nahi hai.
+
 ### Refresh rotation
 
 ```mermaid

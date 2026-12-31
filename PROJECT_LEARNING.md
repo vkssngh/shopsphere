@@ -3,7 +3,15 @@
 _Last updated: 2026-12-30_
 
 ## Current phase
-**Phase 2: Database design.** (Phase 1 ka ek step baaki: CI GitHub pe chalana.)
+**Phase 3: Authentication.** (Phase 1 ka ek step baaki: CI GitHub pe green hona; run `Queued` tha.)
+
+### Phase 3 steps
+- [x] 1. Argon2id password hashing, `POST /api/v1/auth/register` (user + cart ek transaction)
+- [x] 2. Login, JWT access token (`POST /api/v1/auth/login`)
+- [x] 3. Refresh rotation, logout, CSRF; A1–A8 tests pass
+- [x] 4. Auth middleware, `/me`, roles, password change API, logout all
+- [x] 5. React: register, login, protected routes, password change (`frontend/`)
+- [x] 6. Walkthrough (5 parts): code + Postman diya. Concepts tab tick honge jab aap samjha sako
 
 ### Phase 2 steps
 - [x] 1. Local Postgres 18 (`localhost:15432`), golang-migrate, pehli migration (`btree_gist`), up/down local pe tested
@@ -17,6 +25,7 @@ _Last updated: 2026-12-30_
 
 **Phase 2 ka code complete.** Baaki: aapka schema review, aur CI GitHub pe chalana.
 
+**Frontend:** `cd frontend && npm install && npm run dev`, phir http://localhost:15173. `ENOSPC` error aaye to `CHOKIDAR_USEPOLLING=true npm run dev`.
 **Migrations:** `docker compose up -d postgres`, phir `docker compose run --rm migrate up` (ya `down 1`, `version`). `docker compose down -v` database ka **saara data delete** karta hai.
 **Constraint tests:** `docker compose exec -T postgres psql -U shopsphere -d shopsphere -q < backend/db/tests/auth_constraints.sql` (sab rollback hota hai). Baaki: `catalog_constraints.sql`, `cart_inventory_constraints.sql`, `orders_payments_constraints.sql`, `coupons_reviews_outbox_constraints.sql`.
 **Oversell demo:** `bash backend/db/tests/oversell_demo.sh`
@@ -143,4 +152,4 @@ Phase 2 tools: golang-migrate (Docker image), PostgreSQL 18.
 - Design, 7 review revisions, final approval
 
 ## Next step
-Phase 2 ka schema review karo (DBeaver ER diagram), phir Phase 3: authentication. Side mein: CI ke liye GitHub push baaki.
+Step 6: login walkthrough (code + Postman), phir Phase 4: catalog aur search. Side mein: CI ke liye GitHub push baaki.

@@ -1,5 +1,5 @@
 # Stage 1: compile. This image has the whole Go toolchain.
-FROM golang:1.25-alpine AS build
+FROM golang:1.26-alpine AS build
 WORKDIR /src
 
 # Copy the module files first, so Docker caches the downloaded dependencies.

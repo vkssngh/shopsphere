@@ -32,14 +32,17 @@ type versionResponse struct {
 
 // Handler holds what the handlers depend on.
 type Handler struct {
-	logger  *slog.Logger
-	version string
-	db      Pinger
+	logger   *slog.Logger
+	version  string
+	db       Pinger
+	accounts Accounts
+	// Web pages that may use the refresh cookie.
+	allowedOrigins []string
 }
 
 // NewRouter returns the handler for every route of the API.
-func NewRouter(logger *slog.Logger, version string, db Pinger) http.Handler {
-	h := &Handler{logger: logger, version: version, db: db}
+func NewRouter(logger *slog.Logger, version string, db Pinger, accounts Accounts, allowedOrigins []string) http.Handler {
+	h := &Handler{logger: logger, version: version, db: db, accounts: accounts, allowedOrigins: allowedOrigins}
 
 	r := chi.NewRouter()
 	// Order matters: the first middleware is the outermost one.
@@ -51,6 +54,27 @@ func NewRouter(logger *slog.Logger, version string, db Pinger) http.Handler {
 	r.Get("/healthz", h.health)
 	r.Get("/readyz", h.ready)
 	r.Get("/version", h.showVersion)
+	r.Post("/api/v1/auth/register", h.register)
+	// Endpoints that need an access token.
+	r.Group(func(r chi.Router) {
+		r.Use(h.requireAuth)
+		r.Get("/api/v1/me", h.me)
+		r.Post("/api/v1/auth/password", h.changePassword)
+		r.Post("/api/v1/auth/logout-all", h.logoutAll)
+
+		r.Route("/api/v1/admin", func(r chi.Router) {
+			r.Use(h.requireRole("admin"))
+			r.Get("/ping", h.adminPing)
+		})
+	})
+
+	// Endpoints that set or use the refresh cookie.
+	r.Group(func(r chi.Router) {
+		r.Use(h.requireSameSite)
+		r.Post("/api/v1/auth/login", h.login)
+		r.Post("/api/v1/auth/refresh", h.refresh)
+		r.Post("/api/v1/auth/logout", h.logout)
+	})
 
 	return r
 }

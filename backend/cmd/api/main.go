@@ -12,6 +12,7 @@ import (
 	"syscall"
 	"time"
 
+	"shopsphere/internal/auth"
 	"shopsphere/internal/config"
 	"shopsphere/internal/database"
 	"shopsphere/internal/httpapi"
@@ -45,9 +46,12 @@ func run(logger *slog.Logger) error {
 	// Runs when run returns, after the server has finished its requests.
 	defer pool.Close()
 
+	accounts := auth.NewService(auth.NewPostgresStore(pool), auth.NewTokens(cfg.JWTSecret),
+		auth.SessionLimits{Idle: cfg.SessionIdle, Max: cfg.SessionMax})
+
 	server := &http.Server{
 		Addr:              cfg.Addr(),
-		Handler:           httpapi.NewRouter(logger, cfg.Version, pool),
+		Handler:           httpapi.NewRouter(logger, cfg.Version, pool, accounts, cfg.AllowedOrigins),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

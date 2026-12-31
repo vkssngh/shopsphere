@@ -9,6 +9,11 @@ services:
       # "postgres" is the service name: containers find each other by it.
       DATABASE_URL: postgres://shopsphere:${POSTGRES_PASSWORD:-shopsphere_dev}@postgres:5432/shopsphere?sslmode=disable
       DB_MAX_CONNS: "10"
+      # Local development only: this value is public in git. A real server must
+      # set its own, for example with: openssl rand -base64 48
+      # Web pages allowed to log in. 15173 is for the React app (step 5).
+      ALLOWED_ORIGINS: http://localhost:15173,http://localhost:18080
+      JWT_SECRET: ${JWT_SECRET:-local-development-only-secret-change-me}
     depends_on:
       postgres:
         condition: service_healthy

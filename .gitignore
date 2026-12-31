@@ -1,0 +1,7 @@
+# Installed packages and build output are recreated from the lock file.
+frontend/node_modules/
+frontend/dist/
+
+# Local settings and secrets.
+.env
+.env.*
