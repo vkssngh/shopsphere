@@ -1,0 +1,160 @@
+frontend/src/main.tsx
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-16
+frontend/src/pages/Login.tsx
+  s_97bcde28066f34::t_83497b5ff0afec 1,6-7
+  s_97bcde28066f34::t_3e90dc1e1ba033 2-5,8-32
+.github/workflows/ci.yml
+  s_97bcde28066f34::t_32c1c5d3e69896 41-57
+backend/internal/auth/service.go
+  s_97bcde28066f34::t_3a62913a67afb9 9,38-39,55,58,63-68,70-90
+  s_97bcde28066f34::t_cf5d1cd305efae 1-8,10-37,50-54,57,59-61,91-92,106-113,115-117,119-124
+  s_97bcde28066f34::t_aeac848c0865c5 45-49,93-105,114,118
+  s_97bcde28066f34::t_3af4d37f2cfc12 40-44,56,62,69
+backend/internal/auth/postgres_session_test.go
+  s_97bcde28066f34::t_3b1e9c84c75ce7 65
+  s_97bcde28066f34::t_3af4d37f2cfc12 1-64,66-192,194,199,201-204,211,216,218-219,230,233
+  s_97bcde28066f34::t_aeac848c0865c5 193,195-198,200,205-210,212-215,217,220-229,231-232
+backend/internal/httpapi/authn.go
+  s_97bcde28066f34::t_aeac848c0865c5 1-49
+frontend/package.json
+  s_97bcde28066f34::t_073c247e947fb4 25
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-24,26-27
+backend/internal/httpapi/session.go
+  s_97bcde28066f34::t_3af4d37f2cfc12 1-72
+backend/db/check.sh
+  s_97bcde28066f34::t_3af4d37f2cfc12 33
+backend/internal/httpapi/account.go
+  s_97bcde28066f34::t_aeac848c0865c5 1-65
+backend/internal/auth/service_test.go
+  s_97bcde28066f34::t_aeac848c0865c5 41-54
+  s_97bcde28066f34::t_3a62913a67afb9 8,11-15,20-29,31
+  s_97bcde28066f34::t_3af4d37f2cfc12 30,32,35-40,90
+  s_97bcde28066f34::t_cf5d1cd305efae 1-7,9-10,16-19,33-34,55-89,91-109
+frontend/index.html
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-12
+backend/cmd/api/main.go
+  s_97bcde28066f34::t_3af4d37f2cfc12 49-50,54
+  s_97bcde28066f34::t_cf5d1cd305efae 15,51
+backend/internal/httpapi/router_test.go
+  s_97bcde28066f34::t_3af4d37f2cfc12 21,51
+backend/internal/auth/password.go
+  s_97bcde28066f34::t_cf5d1cd305efae 1-71
+frontend/src/api.test.ts
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-59
+backend/internal/auth/postgres_test.go
+  s_97bcde28066f34::t_cf5d1cd305efae 1-43,52-53
+  s_97bcde28066f34::t_3a62913a67afb9 44-51
+backend/internal/auth/token.go
+  s_97bcde28066f34::t_3a62913a67afb9 1-78
+frontend/src/styles.css
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-7
+backend/internal/auth/postgres_session.go
+  s_97bcde28066f34::t_3af4d37f2cfc12 1-145,147,153-154,157,159-161,177-178,193-205
+  s_97bcde28066f34::t_aeac848c0865c5 146,148-152,155-156,158,162-176,179-192
+frontend/src/api.ts
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-161
+frontend/src/pages/Register.tsx
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-33
+backend/internal/auth/account_test.go
+  s_97bcde28066f34::t_aeac848c0865c5 1-46
+backend/internal/config/config_test.go
+  s_97bcde28066f34::t_3a62913a67afb9 19,42
+  s_97bcde28066f34::t_3af4d37f2cfc12 5,7,12-18,22,35,37,43-45,57
+backend/internal/httpapi/session_test.go
+  s_97bcde28066f34::t_3af4d37f2cfc12 1-90
+backend/internal/httpapi/auth.go
+  s_97bcde28066f34::t_aeac848c0865c5 22-25
+  s_97bcde28066f34::t_cf5d1cd305efae 1-18,26-27,29-38,46-50,52-68,88-108
+  s_97bcde28066f34::t_3af4d37f2cfc12 20-21,87
+  s_97bcde28066f34::t_3a62913a67afb9 19,28,39-45,51,69-86
+backend/internal/httpapi/auth_test.go
+  s_97bcde28066f34::t_3af4d37f2cfc12 10,25-26,29-31,33-34,51,61-62,97
+  s_97bcde28066f34::t_3a62913a67afb9 21-24,27-28,32,52-60,63-74
+  s_97bcde28066f34::t_aeac848c0865c5 35-50
+  s_97bcde28066f34::t_cf5d1cd305efae 1-9,11-20,75-96,98-112
+backend/internal/auth/session.go
+  s_97bcde28066f34::t_3af4d37f2cfc12 1-81
+backend/go.mod
+  s_97bcde28066f34::t_cf5d1cd305efae 3,9,16-18
+  s_97bcde28066f34::t_3a62913a67afb9 7
+backend/internal/httpapi/account_test.go
+  s_97bcde28066f34::t_aeac848c0865c5 1-52
+frontend/src/App.tsx
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-22
+frontend/vite.config.ts
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-14
+backend/internal/auth/postgres.go
+  s_97bcde28066f34::t_cf5d1cd305efae 1-53,71
+  s_97bcde28066f34::t_3a62913a67afb9 54-70
+  s_97bcde28066f34::t_aeac848c0865c5 72-86
+backend/internal/httpapi/router.go
+  s_97bcde28066f34::t_aeac848c0865c5 58-70
+  s_97bcde28066f34::t_cf5d1cd305efae 35-38,57
+  s_97bcde28066f34::t_3af4d37f2cfc12 39-40,44-45,71-77
+docker-compose.yml
+  s_97bcde28066f34::t_3af4d37f2cfc12 14-15
+  s_97bcde28066f34::t_3a62913a67afb9 12-13,16
+backend/internal/auth/login_test.go
+  s_97bcde28066f34::t_3af4d37f2cfc12 7,13
+  s_97bcde28066f34::t_3a62913a67afb9 1-6,8-12,14-52
+.gitignore
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-7
+backend/internal/auth/account.go
+  s_97bcde28066f34::t_aeac848c0865c5 1-61
+backend/internal/auth/token_test.go
+  s_97bcde28066f34::t_3a62913a67afb9 1-46
+frontend/src/pages/Account.tsx
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-20,22-28,30-61
+  s_97bcde28066f34::t_83497b5ff0afec 21,29
+frontend/src/useSubmit.ts
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-23
+backend/Dockerfile
+  s_97bcde28066f34::t_58afd314383bad 2
+frontend/tsconfig.json
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-18
+backend/internal/config/config.go
+  s_97bcde28066f34::t_3af4d37f2cfc12 8-9,24-29,37-40,73-97
+  s_97bcde28066f34::t_3a62913a67afb9 21-23,36,69-72
+  s_97bcde28066f34::t_aefa4119024ccc 98
+PROJECT_LEARNING.md
+  s_97bcde28066f34::t_32c1c5d3e69896 13,28,155
+  s_97bcde28066f34::t_58afd314383bad 6-9
+  s_97bcde28066f34::t_3b1e9c84c75ce7 11
+  s_97bcde28066f34::t_ee5beeaba5061e 12
+  s_97bcde28066f34::t_74dbb9e49b9c53 10
+  s_97bcde28066f34::t_291c09e85bb8f1 14
+backend/internal/httpapi/csrf.go
+  s_97bcde28066f34::t_3af4d37f2cfc12 1-29
+frontend/src/auth.tsx
+  s_97bcde28066f34::t_3e90dc1e1ba033 1-7,10-15,17-22,24-26,28-30,32-56,59-71
+  s_97bcde28066f34::t_83497b5ff0afec 8-9,16,23,27,31,57-58
+docs/SYSTEM_DESIGN.md
+  s_97bcde28066f34::t_74dbb9e49b9c53 249-257
+  s_97bcde28066f34::t_3b1e9c84c75ce7 258-268,284
+  s_97bcde28066f34::t_ee5beeaba5061e 269-283
+  s_97bcde28066f34::t_32c1c5d3e69896 285-293
+  s_97bcde28066f34::t_58afd314383bad 236-248
+backend/internal/auth/login.go
+  s_97bcde28066f34::t_3a62913a67afb9 1-6,8-25,30-58,64-66,68-70,72
+  s_97bcde28066f34::t_3af4d37f2cfc12 7,26-29,59-63,67,71
+backend/go.sum
+  s_97bcde28066f34::t_bac2f9fc552e26 6-7,23-30
+frontend/package-lock.json
+  s_97bcde28066f34::t_6cb84e5ce2da95 1-2257
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "a1654782112579b7343b4b2fd7ac494328a8c103",
+  "prompts": {},
+  "sessions": {
+    "s_97bcde28066f34": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3621d2d-8982-4bbc-a002-08cc5cac4f5a",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Vikash singh <vkssngh607@gmail.com>"
+    }
+  }
+}
