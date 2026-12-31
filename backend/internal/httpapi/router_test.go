@@ -3,8 +3,6 @@ package httpapi
 import (
 	"context"
 	"errors"
-	"io"
-	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -17,8 +15,9 @@ type fakeDB struct{ err error }
 func (f fakeDB) Ping(context.Context) error { return f.err }
 
 func TestReadyWhenDatabaseIsDown(t *testing.T) {
-	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
-	router := NewRouter(logger, "1.2.3", fakeDB{err: errors.New("secret detail")}, fakeAccounts{}, nil)
+	options := testOptions(fakeAccounts{})
+	options.DB = fakeDB{err: errors.New("secret detail")}
+	router := NewRouter(options)
 
 	for path, want := range map[string]int{"/readyz": http.StatusServiceUnavailable, "/healthz": http.StatusOK} {
 		rec := httptest.NewRecorder()
@@ -48,7 +47,9 @@ func TestRoutes(t *testing.T) {
 		{"unknown path", http.MethodGet, "/nope", http.StatusNotFound, "404 page not found"},
 	}
 
-	router := NewRouter(slog.New(slog.NewTextHandler(io.Discard, nil)), "1.2.3", fakeDB{}, fakeAccounts{}, nil)
+	options := testOptions(fakeAccounts{})
+	options.Version = "1.2.3"
+	router := NewRouter(options)
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

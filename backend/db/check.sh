@@ -30,7 +30,7 @@ migrate up
 run_tests
 echo "== Go database tests"
 (cd backend && TEST_DATABASE_URL="postgres://shopsphere:${POSTGRES_PASSWORD:-shopsphere_dev}@127.0.0.1:$DB_PORT/shopsphere?sslmode=disable" \
-    go test -race -count=1 -p 1 ./internal/database ./internal/auth)
+    go test -race -count=1 -p 1 ./internal/database ./internal/auth ./internal/catalog ./internal/inventory)
 schema > "$tmp/first.sql"
 
 migrate down -all

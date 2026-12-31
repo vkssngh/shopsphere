@@ -32,28 +32,48 @@ type versionResponse struct {
 
 // Handler holds what the handlers depend on.
 type Handler struct {
-	logger   *slog.Logger
-	version  string
-	db       Pinger
-	accounts Accounts
+	logger    *slog.Logger
+	version   string
+	db        Pinger
+	accounts  Accounts
+	catalog   Catalog
+	admin     CatalogAdmin
+	inventory Inventory
 	// Web pages that may use the refresh cookie.
 	allowedOrigins []string
 }
 
+// Options is everything the router depends on. Named fields are easier to read
+// than a long list of parameters.
+type Options struct {
+	Logger         *slog.Logger
+	Version        string
+	DB             Pinger
+	Accounts       Accounts
+	Catalog        Catalog
+	Admin          CatalogAdmin
+	Inventory      Inventory
+	AllowedOrigins []string
+}
+
 // NewRouter returns the handler for every route of the API.
-func NewRouter(logger *slog.Logger, version string, db Pinger, accounts Accounts, allowedOrigins []string) http.Handler {
-	h := &Handler{logger: logger, version: version, db: db, accounts: accounts, allowedOrigins: allowedOrigins}
+func NewRouter(o Options) http.Handler {
+	h := &Handler{logger: o.Logger, version: o.Version, db: o.DB, accounts: o.Accounts,
+		catalog: o.Catalog, admin: o.Admin, inventory: o.Inventory, allowedOrigins: o.AllowedOrigins}
 
 	r := chi.NewRouter()
 	// Order matters: the first middleware is the outermost one.
 	r.Use(middleware.RequestID)
-	r.Use(requestLogger(logger))
+	r.Use(requestLogger(o.Logger))
 	r.Use(middleware.Recoverer)
 	r.Use(middleware.Timeout(requestTimeout))
 
 	r.Get("/healthz", h.health)
 	r.Get("/readyz", h.ready)
 	r.Get("/version", h.showVersion)
+	r.Get("/api/v1/products", h.listProducts)
+	r.Get("/api/v1/products/{slug}", h.getProduct)
+	r.Get("/api/v1/categories", h.listCategories)
 	r.Post("/api/v1/auth/register", h.register)
 	// Endpoints that need an access token.
 	r.Group(func(r chi.Router) {
@@ -65,6 +85,12 @@ func NewRouter(logger *slog.Logger, version string, db Pinger, accounts Accounts
 		r.Route("/api/v1/admin", func(r chi.Router) {
 			r.Use(h.requireRole("admin"))
 			r.Get("/ping", h.adminPing)
+			r.Post("/products", h.adminCreateProduct)
+			r.Get("/products/{id}", h.adminGetProduct)
+			r.Patch("/products/{id}", h.adminUpdateProduct)
+			r.Post("/products/{id}/skus", h.adminCreateSKU)
+			r.Patch("/skus/{id}", h.adminUpdateSKU)
+			r.Post("/skus/{id}/stock", h.adminAdjustStock)
 		})
 	})
 

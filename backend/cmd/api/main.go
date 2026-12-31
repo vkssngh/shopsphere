@@ -13,9 +13,11 @@ import (
 	"time"
 
 	"shopsphere/internal/auth"
+	"shopsphere/internal/catalog"
 	"shopsphere/internal/config"
 	"shopsphere/internal/database"
 	"shopsphere/internal/httpapi"
+	"shopsphere/internal/inventory"
 )
 
 const shutdownTimeout = 10 * time.Second
@@ -50,8 +52,17 @@ func run(logger *slog.Logger) error {
 		auth.SessionLimits{Idle: cfg.SessionIdle, Max: cfg.SessionMax})
 
 	server := &http.Server{
-		Addr:              cfg.Addr(),
-		Handler:           httpapi.NewRouter(logger, cfg.Version, pool, accounts, cfg.AllowedOrigins),
+		Addr: cfg.Addr(),
+		Handler: httpapi.NewRouter(httpapi.Options{
+			Logger:         logger,
+			Version:        cfg.Version,
+			DB:             pool,
+			Accounts:       accounts,
+			Catalog:        catalog.NewService(catalog.NewPostgresStore(pool)),
+			Admin:          catalog.NewAdmin(catalog.NewPostgresStore(pool)),
+			Inventory:      inventory.NewService(inventory.NewPostgresStore(pool)),
+			AllowedOrigins: cfg.AllowedOrigins,
+		}),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

@@ -13,10 +13,18 @@ import (
 
 const testOrigin = "http://localhost:15173"
 
-func testRouter(accounts Accounts) http.Handler {
-	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
-	return NewRouter(logger, "test", fakeDB{}, accounts, []string{testOrigin})
+func testOptions(accounts Accounts) Options {
+	return Options{
+		Logger:         slog.New(slog.NewTextHandler(io.Discard, nil)),
+		Version:        "test",
+		DB:             fakeDB{},
+		Accounts:       accounts,
+		Catalog:        fakeCatalog{},
+		AllowedOrigins: []string{testOrigin},
+	}
 }
+
+func testRouter(accounts Accounts) http.Handler { return NewRouter(testOptions(accounts)) }
 
 // browserPost is what our own web page would send.
 func browserPost(path, body string) *http.Request {

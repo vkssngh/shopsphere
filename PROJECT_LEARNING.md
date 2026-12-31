@@ -3,7 +3,15 @@
 _Last updated: 2026-12-30_
 
 ## Current phase
-**Phase 3: Authentication.** (Phase 1 ka ek step baaki: CI GitHub pe green hona; run `Queued` tha.)
+**Phase 4: Catalog + search.** (Phase 1 ka ek step baaki: CI GitHub pe green hona.)
+
+### Phase 4 steps
+- [x] 1. 100k seed products, `GET /api/v1/products` (keyset pagination, category), indexes + `EXPLAIN ANALYZE`
+- [x] 2. Search (FTS + typo fallback), filters, price sort, `min_price_paise` trigger (AD-28)
+- [x] 3. Product detail aur category APIs (`pgx.Batch`, category tree); `%00` input pe 500 wala bug fix
+- [x] 4. Admin: products, SKUs, stock (idempotent stock change, `FOR UPDATE`, migration `000009`; AD-29 review baaki)
+- [ ] 5. React: list, search, product page
+- [ ] 6. k6 smoke test
 
 ### Phase 3 steps
 - [x] 1. Argon2id password hashing, `POST /api/v1/auth/register` (user + cart ek transaction)
@@ -152,4 +160,4 @@ Phase 2 tools: golang-migrate (Docker image), PostgreSQL 18.
 - Design, 7 review revisions, final approval
 
 ## Next step
-Step 6: login walkthrough (code + Postman), phir Phase 4: catalog aur search. Side mein: CI ke liye GitHub push baaki.
+Phase 4 step 5: React product list, search aur product page. Side mein: CI ke liye GitHub push baaki.

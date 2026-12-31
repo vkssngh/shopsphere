@@ -385,6 +385,75 @@ Layers:
 - **Alternative:** Offset pagination. Simple hai aur "page 7 pe jao" deta hai; admin tables mein theek hai.
 - **Production notes:** Sort order stable hona chahiye, isliye tie-breaker `id`.
 
+### Product list API (Phase 4 step 1)
+
+`GET /api/v1/products?category=<slug>&limit=<1..100>&cursor=<opaque>` (login nahi chahiye) → `{items: [{id, name, slug, brand, category, min_price_paise, in_stock}], next_cursor}`.
+
+- Newest first, keyset `(created_at, id)`. Category mein subcategories shaamil. Unknown category `404`, galat cursor/limit `400`.
+- Migration `000007`: partial indexes `WHERE is_active`.
+
+Local measurement (100,000 products, `EXPLAIN ANALYZE`, sirf products table ki query; ek laptop, ek run):
+
+| Query | Index ke bina | Index ke saath |
+|---|---|---|
+| Pehla page | 249 ms | 0.8 ms |
+| Page 2500, `OFFSET 50000` | 488 ms | 131 ms |
+| Page 2500, keyset | (naapa nahi) | 0.8 ms |
+
+Sample data: `backend/db/seed/seed.sql` (hatane ke liye `unseed.sql`).
+
+### Search, filters aur sort (Phase 4 step 2)
+
+Same endpoint, extra params: `q` (max 100 characters), `sort=relevance|newest|price_asc|price_desc` (`q` ho to default relevance), `min_price_paise`, `max_price_paise`, `in_stock=true`. Cursor apne sort se bandha hai.
+
+- Full-text: generated `search_vector` (name A, brand B, description C) + GIN. Koi full-text match na ho tabhi typo matching (`pg_trgm`, name pe).
+- `products.min_price_paise`: sabse saste active SKU ki copy, `skus` trigger se (AD-28).
+- List query do hisson mein: pehle page ke products, phir sirf unka category aur stock.
+- Rating filter reviews ke saath (Phase 9).
+
+Local measurement (100,000 products, API response, ek laptop):
+
+| Request | Pehle | Ab |
+|---|---|---|
+| Price sort | 4.6 s (SKUs se compute), 1.7 s (column, ek-step query) | ~20 ms |
+| Full-text search (`laptop`, 25,000 matches) | 3.1 s | 0.2–0.3 s |
+| Typo search (`lapto`) | 3.8 s | 1.5 s |
+
+**Limits:** typo search bade data pe dheema hai (25,000 rows ko rank karta hai). Har typo nahi pakadta: `phnes` ka similarity 0.44 hai, threshold 0.6. Zyada behtar search chahiye to search engine (Meilisearch/OpenSearch).
+
+### Product detail aur categories (Phase 4 step 3)
+Dono public hain (login nahi chahiye).
+
+- `GET /api/v1/products/{slug}` → `{id, name, slug, brand, description, breadcrumb: [{name, slug}], images: [url], skus: [{id, code, name, price_paise, in_stock}]}`
+- `GET /api/v1/categories` → `{items: [{name, slug, children: [...]}]}` (poora tree)
+
+Niyam:
+- Hidden product, bina active SKU wala product aur na-maujood slug: teeno ka jawab same `404`, taaki bahar se farak pata na chale.
+- Sirf active SKUs, sasta pehle. Stock ki ginti nahi bhejte, sirf `in_stock`.
+- Detail = 2 round trips: pehle product, phir SKUs + images + breadcrumb ek `pgx.Batch` mein. Har query apna snapshot leti hai, jo yahan theek hai kyunki stock waise bhi sirf hint hai.
+- Category tree Go mein banta hai (ek hi query). Loop wali categories tree se bahar rehti hain; breadcrumb query depth 10 pe rukti hai, isliye usse gehra path upar se kat jayega.
+- Zero byte ya tooti UTF-8 wala input Postgres reject karta hai. Ab app pehle hi check karke `400`/`404` deta hai (pehle `500` aata tha).
+
+### Admin: products, SKUs, stock (Phase 4 step 4)
+Sab `/api/v1/admin` ke andar: token nahi to `401`, customer ko `403`. Bearer token hai, cookie nahi, isliye CSRF check nahi chahiye.
+
+| Endpoint | Kaam |
+|----------|------|
+| `POST /products` | `{name, slug, brand, description, category, tax_class}` |
+| `GET /products/{id}` | hidden cheezein aur `on_hand`/`reserved` bhi |
+| `PATCH /products/{id}` | jo field bheji wahi badlegi; `slug` nahi badalta |
+| `POST /products/{id}/skus` | `{code, name, price_paise}`; inventory row 0 stock se banti hai |
+| `PATCH /skus/{id}` | `{name, price_paise, is_active}` |
+| `POST /skus/{id}/stock` | `{delta, reason}` + header `Idempotency-Key: <uuid>` |
+
+Status codes: galat format `400`, business rule `422`, duplicate slug/code ya reused key `409`, na-maujood `404`.
+
+Stock change ek transaction hai: inventory row lock (`FOR UPDATE`) → key pehle lagi kya → `on_hand` kabhi `reserved` se kam ya 10 lakh se zyada nahi → update + `stock_movements` row. `reason`: `restock` (sirf +) ya `adjustment` (+/-).
+
+**Abhi nahi hai:** category/tax class/image manage karne ke API, price badlaav ka audit log, aur do admins ke ek saath edit ka detection (aakhri wala jeetta hai). Role token se padha jaata hai, to hataya gaya admin max 15 min tak kaam kar sakta hai (DB recheck Phase 9).
+
+Migration `000009` `stock_movements` mein `request_id` (UNIQUE) aur `actor_id` jodti hai. `down` karne se ye data mit jaata hai.
+
 ### Catalog caching
 Catalog read-heavy hai (ek purchase ke pehle bahut saare views). Product detail aur category list Redis mein cache-aside se (details section 12). Product page pe stock sirf indicative hai ("In stock"). **Final faisla hamesha checkout pe Postgres karta hai.**
 

@@ -90,12 +90,17 @@ func (h *Handler) login(w http.ResponseWriter, r *http.Request) {
 
 // readJSON fills dst from the body. A status of 0 means it worked.
 func readJSON(w http.ResponseWriter, r *http.Request, dst any) (int, string) {
+	return readJSONLimit(w, r, dst, maxBodyBytes)
+}
+
+// readJSONLimit is readJSON for a body of at most limit bytes.
+func readJSONLimit(w http.ResponseWriter, r *http.Request, dst any, limit int64) (int, string) {
 	mediaType, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
 	if err != nil || mediaType != "application/json" {
 		return http.StatusUnsupportedMediaType, "Content-Type must be application/json"
 	}
 
-	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBodyBytes))
+	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, limit))
 	dec.DisallowUnknownFields() // for example "role": "admin"
 	if err := dec.Decode(dst); err != nil {
 		return http.StatusBadRequest, "invalid JSON body"

@@ -44,6 +44,8 @@ AD-08, 19, 20, 22, 24 ki poori specification (implementation, failures, constrai
 | AD-25 | Cart storage: guest in `localStorage`, user cart in PostgreSQL | **Finalized** | 7 |
 | AD-26 | Caddy reverse proxy; production on a single VM with Compose | **Finalized** | 2, 16 |
 | AD-27 | UUIDv7 primary keys | **Finalized** | 11 |
+| AD-28 | Cheapest price copied onto products, kept by a trigger | Implemented, aapka review baaki | 6 |
+| AD-29 | Manual stock change needs an `Idempotency-Key`; actor recorded | Implemented, aapka review baaki | 6 |
 
 ## Finalized decisions
 
@@ -71,6 +73,16 @@ AD-08, 19, 20, 22, 24 ki poori specification (implementation, failures, constrai
 ### AD-27: UUIDv7 primary keys
 **Why:** URL mein guess karna mushkil, order count bahar nahi dikhta, time-ordered isliye B-tree inserts achhe; Postgres 18 mein built-in.
 **Trade-off:** `BIGINT` (8 bytes) se bada (16 bytes), debug mein lamba, aur ID se creation time leak hota hai. Ownership check phir bhi zaroori.
+
+### AD-28: `products.min_price_paise` (denormalized)
+**Why:** price se sort har request pe saare SKUs se compute karne mein 4.6 s laga (100k products); column + index se milliseconds.
+**Kaise:** `skus` pe row trigger; pehle product row `FOR NO KEY UPDATE` lock, phir minimum dobara compute, warna do parallel SKU changes purana minimum save kar sakte hain. Checkout price SKU se hi padhta hai, is column se nahi.
+**Trade-off:** data do jagah; SKU writes thode slow; lock order `skus → products` (sirf admin price changes).
+
+### AD-29: Admin stock change idempotent
+**Why:** delta (`+50`) wali request retry ho to stock do baar badhta. `stock_movements.request_id` UNIQUE se ek key ek hi baar lagti hai; `actor_id` batata hai kisne badla.
+**Kaise:** ek transaction: inventory row `FOR UPDATE`, phir key check, phir update + movement.
+**Trade-off:** client ko har nayi change ke liye nayi UUID banani padti hai. Key stock movement ke saath hamesha rehti hai.
 
 ## Decisions from design review
 
