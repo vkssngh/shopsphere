@@ -1,0 +1,50 @@
+frontend/src/Layout.tsx
+  s_97bcde28066f34::t_691478aaf48dbb 1-19
+frontend/package.json
+  s_97bcde28066f34::t_691478aaf48dbb 15
+frontend/src/catalog.test.ts
+  s_97bcde28066f34::t_691478aaf48dbb 1-33
+frontend/src/main.tsx
+  s_97bcde28066f34::t_691478aaf48dbb 1,5,10-20,23-29
+frontend/src/pages/ProductView.tsx
+  s_97bcde28066f34::t_691478aaf48dbb 1-59
+frontend/src/catalog.ts
+  s_97bcde28066f34::t_691478aaf48dbb 1-90
+frontend/src/pages/Products.tsx
+  s_97bcde28066f34::t_691478aaf48dbb 1-99
+frontend/src/api.ts
+  s_97bcde28066f34::t_691478aaf48dbb 33-34,46,58
+frontend/src/App.tsx
+  s_97bcde28066f34::t_691478aaf48dbb 3,6-7,12-16,24-26
+frontend/src/styles.css
+  s_97bcde28066f34::t_691478aaf48dbb 2-11
+loadtest/smoke.js
+  s_97bcde28066f34::t_fc916e334df2ca 3
+  s_97bcde28066f34::t_d9aec95a5b1154 1-2,4-61
+PROJECT_LEARNING.md
+  s_97bcde28066f34::t_fc916e334df2ca 6,14
+  s_97bcde28066f34::t_4471107566a7f6 13
+  s_97bcde28066f34::t_46950185691841 163
+docs/SYSTEM_DESIGN.md
+  s_97bcde28066f34::t_13ce34d0f70ec8 481-482
+  s_97bcde28066f34::t_4471107566a7f6 457-464
+  s_97bcde28066f34::t_fc916e334df2ca 465-480
+frontend/package-lock.json
+  s_97bcde28066f34::t_e45122e5cebf95 9,1178-1209
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "76ac4dc5a230529aa9e71360a0bd2ae28ca93e90",
+  "prompts": {},
+  "sessions": {
+    "s_97bcde28066f34": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3621d2d-8982-4bbc-a002-08cc5cac4f5a",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Vikash singh <vkssngh607@gmail.com>"
+    }
+  }
+}
